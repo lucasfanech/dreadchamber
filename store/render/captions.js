@@ -5,7 +5,7 @@ window.CAPTIONS = {
     eyebrow: '90S ANIME SCI-FI BULLET HELL',
     tagline: 'NINE FLOORS DOWN · ONE CORE · NO WAY BACK UP',
     slides: [
-      ['SURVIVE THE LOCKDOWN', 'Every floor is generated fresh'],
+      ['SURVIVE THE DUNGEON', 'Every floor is generated fresh'],
       ['ROLL THROUGH BULLET HELL', 'Untouchable for a heartbeat'],
       ['CHAIN EVERY KILL', 'Lightning, fire and OVERDRIVE'],
       ['POWER UP MID-FIGHT', 'Gems that change how you shoot'],
@@ -17,7 +17,7 @@ window.CAPTIONS = {
     eyebrow: 'BULLET HELL SF FAÇON ANIME 90S',
     tagline: 'NEUF ÉTAGES · UN CŒUR · AUCUN RETOUR',
     slides: [
-      ['SURVIVEZ AU BOUCLAGE', 'Chaque étage est généré à neuf'],
+      ['SURVIVEZ AU DONJON', 'Chaque étage est généré à neuf'],
       ['ESQUIVEZ LE DÉLUGE DE BALLES', 'Une roulade, et vous êtes intouchable'],
       ['ENCHAÎNEZ LES ÉLIMINATIONS', 'Foudre, feu et OVERDRIVE'],
       ['AMÉLIOREZ VOS TIRS', 'Des gemmes qui changent la donne'],
@@ -29,7 +29,7 @@ window.CAPTIONS = {
     eyebrow: 'BULLET HELL SCI-FI ANIME DE LOS 90',
     tagline: 'NUEVE PISOS · UN NÚCLEO · SIN RETORNO',
     slides: [
-      ['SOBREVIVE AL ASEDIO', 'Cada piso se genera de nuevo'],
+      ['SOBREVIVE A LA MAZMORRA', 'Cada piso se genera de nuevo'],
       ['RUEDA ENTRE LAS BALAS', 'Intocable durante un instante'],
       ['ENCADENA CADA BAJA', 'Rayos, fuego y OVERDRIVE'],
       ['MEJORA TUS DISPAROS', 'Gemas que cambian el combate'],
@@ -41,7 +41,7 @@ window.CAPTIONS = {
     eyebrow: 'BULLET HELL SCI-FI STILE ANIME ANNI 90',
     tagline: 'NOVE PIANI · UN NUCLEO · NESSUN RITORNO',
     slides: [
-      ["SOPRAVVIVI ALL'ASSEDIO", 'Ogni piano è generato da zero'],
+      ['SOPRAVVIVI AL DUNGEON', 'Ogni piano è generato da zero'],
       ['ROTOLA TRA I PROIETTILI', 'Intoccabile per un istante'],
       ['CONCATENA LE UCCISIONI', 'Fulmini, fuoco e OVERDRIVE'],
       ['POTENZIA I TUOI COLPI', 'Gemme che cambiano lo scontro'],
@@ -53,7 +53,7 @@ window.CAPTIONS = {
     eyebrow: 'BULLET HELL SCI-FI ESTILO ANIME ANOS 90',
     tagline: 'NOVE ANDARES · UM NÚCLEO · SEM VOLTA',
     slides: [
-      ['SOBREVIVA AO CERCO', 'Cada andar é gerado do zero'],
+      ['SOBREVIVA À MASMORRA', 'Cada andar é gerado do zero'],
       ['ROLE ENTRE AS BALAS', 'Intocável por um instante'],
       ['ENCADEIE CADA ABATE', 'Raios, fogo e OVERDRIVE'],
       ['TURBINE SEUS TIROS', 'Gemas que mudam o combate'],
@@ -65,7 +65,7 @@ window.CAPTIONS = {
     eyebrow: 'SCI-FI-BULLET-HELL IM 90ER-ANIME-STIL',
     tagline: 'NEUN ETAGEN · EIN KERN · KEIN ZURÜCK',
     slides: [
-      ['ÜBERLEBE DEN LOCKDOWN', 'Jede Etage wird neu generiert'],
+      ['ÜBERLEBE DEN DUNGEON', 'Jede Etage wird neu generiert'],
       ['ROLL DURCH DEN KUGELHAGEL', 'Für einen Moment unverwundbar'],
       ['VERKETTE JEDEN KILL', 'Blitze, Feuer und OVERDRIVE'],
       ['VERSTÄRKE DEINE SCHÜSSE', 'Kristalle, die den Kampf drehen'],

@@ -1,7 +1,7 @@
 // Renders every store graphic with headless Chrome.
 //   node store/render/render.mjs            -> all languages
-//   node store/render/render.mjs fr-FR      -> one language (plus the icon)
-// Output: store/out/icon-512.png, store/out/<lang>/feature-graphic.png, store/out/<lang>/screenshot-N.jpg
+//   node store/render/render.mjs fr-FR      -> one language
+// Output: store/out/<lang>/feature-graphic.png, store/out/<lang>/screenshot-N.jpg
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -27,8 +27,7 @@ function shot(page, query, w, h, file) {
   console.log('wrote', file.replace(out + '/', ''));
 }
 
-shot('icon.html', {}, 512, 512, join(out, 'icon-512.png'));
-shot('icon.html', { fg: 1 }, 512, 512, join(out, 'icon-foreground-512.png'));
+// The store icon and launcher icons come from store/src/logo.jpg: see android-icons.sh.
 for (const lang of langs) {
   if (only && lang !== only) continue;
   shot('feature.html', { lang }, 1024, 500, join(out, lang, 'feature-graphic.png'));
