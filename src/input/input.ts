@@ -19,14 +19,14 @@ export const DEFAULTS: Settings = { sens: 1, touchSens: 1, padSens: 1, invertY: 
 
 export function loadSettings(): Settings {
   try {
-    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('hollowcore.settings') || '{}') };
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('dreadchamber.settings') || '{}') };
   } catch {
     return { ...DEFAULTS };
   }
 }
 export function saveSettings(s: Settings) {
   try {
-    localStorage.setItem('hollowcore.settings', JSON.stringify(s));
+    localStorage.setItem('dreadchamber.settings', JSON.stringify(s));
   } catch {
   }
 }

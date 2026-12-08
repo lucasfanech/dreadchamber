@@ -1137,6 +1137,7 @@ body.touch .lockinfo {
   position: relative;
 }
 #title .wordmark {
+  white-space: nowrap;
   font-size: clamp(30px, 7.4vmin, 72px);
 }
 #title .logo .line {
@@ -1328,6 +1329,7 @@ body.touch .lockinfo {
     font-size: 13px;
   }
   #title .wordmark {
+  white-space: nowrap;
     font-size: 30px;
   }
   .card {
@@ -1773,3 +1775,9 @@ body.upright .screen:not(#title) {
     margin-top: 16px;
   }
 }
+
+/* rewarded-ad revive on the death screen */
+#dead .btn.revive { border-color: var(--g); }
+#dead .btn.revive.off { display: none; }
+#dead .btn.revive.wait { opacity: 0.45; pointer-events: none; }
+#settings .btn.off { display: none; }

@@ -7,3 +7,17 @@ trailer/*
 !trailer/hollowcore_gameplay.mp4
 *.log
 .DS_Store
+
+# exFAT AppleDouble files
+._*
+# signing material never goes in git
+*.jks
+*.keystore
+keystore.properties
+# local release outputs
+release/
+.env
+.env.local
+.env.*.local
+store/out/video/
+android/app/src/main/assets/public/

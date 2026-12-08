@@ -1438,6 +1438,24 @@ export class Game implements FoeWorld {
     this.sfx('flare_throw', p.x, p.z, 0.9);
   }
 
+  /** Brings Rin back where she fell (rewarded-ad revive): half health, a clean screen and a few seconds untouchable. */
+  revive() {
+    const p = this.player;
+    if (p.alive || this.mode !== 'dead') return false;
+    p.alive = true;
+    p.hp = Math.ceil(p.maxHp * 0.5);
+    p.hurtT = 0;
+    p.ghostT = Math.max(p.ghostT, 3);
+    this.mode = 'play';
+    this.modeT = 0;
+    for (const b of this.bullets.list) this.fx.sparks(b.x, b.y, b.z, 0, 1, 0, 2, 4);
+    this.bullets.clear();
+    this.whiteFlash = 0.12;
+    this.sfx('overdrive', undefined, undefined, 0.8);
+    this.events.push({ type: 'banner', title: 'REVIVED', tone: 'ok' });
+    return true;
+  }
+
   private overdrive() {
     this.od = 0;
     const p = this.player;

@@ -181,7 +181,7 @@ export const THEMES: Theme[] = [
   },
   {
     key: 'core',
-    name: 'THE HOLLOW CORE',
+    name: 'THE DREAD CHAMBER',
     dir: 'core',
     ceil: [6.5, 10],
     styles: [

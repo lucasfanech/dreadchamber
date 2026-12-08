@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1024px; height: 500px; position: relative; }
+  .art { position: absolute; inset: 0; background: url(../src/title.png) no-repeat; background-size: 1180px auto; background-position: -110px -70px; filter: saturate(1.05) contrast(1.05); }
+  .shade { position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(5,11,12,.96) 0%, rgba(5,11,12,.82) 34%, rgba(5,11,12,.25) 58%, rgba(5,11,12,0) 72%),
+      linear-gradient(0deg, rgba(5,11,12,.75) 0%, transparent 35%),
+      radial-gradient(500px 300px at 30% 110%, rgba(79,227,201,.22), transparent 70%); }
+  .copy { position: absolute; left: 64px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .eye { font-family: 'Mono'; color: var(--g); font-size: 15px; letter-spacing: .3em; margin-bottom: 18px; }
+  .word { display: flex; align-items: center; gap: 22px; }
+  .word svg { width: 86px; height: 86px; color: var(--g); filter: drop-shadow(0 0 14px rgba(134,255,190,.55)); flex: none; }
+  h1 { font-weight: 700; font-size: 64px; line-height: .98; letter-spacing: .2em; text-shadow: 0 0 30px rgba(134,255,190,.25), 0 2px 0 rgba(0,0,0,.6); }
+  .tag { margin-top: 22px; font-weight: 600; font-size: 17px; letter-spacing: .26em; color: #9fd9c2; }
+  .rule { margin-top: 22px; height: 2px; width: 380px; background: linear-gradient(90deg, var(--g), transparent); }
+</style></head>
+<body class="grain">
+  <div class="art"></div><div class="shade"></div>
+  <div class="copy">
+    <div class="eye" id="eye"></div>
+    <div class="word"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 3h28l9 9v33H15l-9-9z"/><path d="M24 11v19"/><path d="M19 25l5 5 5-5"/><path d="M15 38h18"/></svg><h1>DREAD<br>CHAMBER</h1></div>
+    <div class="rule"></div>
+    <div class="tag" id="tag"></div>
+  </div>
+<script src="captions.js"></script>
+<script>
+  const lang = new URLSearchParams(location.search).get('lang') || 'en-US';
+  document.getElementById('eye').textContent = CAPTIONS[lang].eyebrow;
+  document.getElementById('tag').textContent = CAPTIONS[lang].tagline;
+</script>
+</body></html>

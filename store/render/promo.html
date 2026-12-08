@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  html, body { background: transparent; }
+  body { width: 1920px; height: 1080px; position: relative; }
+  .full { position: absolute; inset: 0; display: none; }
+  /* frame overlay drawn over the centred 1000px gameplay */
+  #frame .win { position: absolute; left: 457px; top: 37px; width: 1006px; height: 1006px; --c: 46px; padding: 3px;
+    background: linear-gradient(160deg, var(--g), rgba(79,227,201,.35) 40%, rgba(134,255,190,.9)); filter: drop-shadow(0 0 26px rgba(134,255,190,.35)); }
+  #frame .win .in { width: 100%; height: 100%; --c: 44px; background: #000; }
+  #frame .hole { position: absolute; left: 460px; top: 40px; width: 1000px; height: 1000px; }
+  #frame .side { position: absolute; top: 0; bottom: 0; width: 420px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; }
+  #frame .side.l { left: 18px; } #frame .side.r { right: 18px; }
+  #frame .brand { font-weight: 700; font-size: 40px; letter-spacing: .3em; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--paper); text-shadow: 0 0 24px rgba(134,255,190,.3); }
+  #frame svg { width: 64px; height: 64px; color: var(--g); filter: drop-shadow(0 0 12px rgba(134,255,190,.6)); }
+  #frame .meta { font-family: 'Mono'; color: var(--g); letter-spacing: .3em; font-size: 20px; writing-mode: vertical-rl; }
+  /* title cards */
+  .card { background: url(../src/title.png) center/cover; }
+  .card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,11,12,.95), rgba(5,11,12,.7) 45%, rgba(5,11,12,.15) 75%); }
+  .card .copy { position: absolute; left: 140px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .card .eye { font-family: 'Mono'; color: var(--g); font-size: 30px; letter-spacing: .3em; margin-bottom: 30px; }
+  .card .word { display: flex; align-items: center; gap: 40px; }
+  .card svg { width: 170px; height: 170px; color: var(--g); filter: drop-shadow(0 0 26px rgba(134,255,190,.55)); }
+  .card h1 { font-weight: 700; font-size: 128px; line-height: .98; letter-spacing: .2em; text-shadow: 0 0 50px rgba(134,255,190,.25); }
+  .card .rule { margin-top: 40px; height: 3px; width: 720px; background: linear-gradient(90deg, var(--g), transparent); }
+  .card .tag { margin-top: 36px; font-weight: 600; font-size: 34px; letter-spacing: .24em; color: #9fd9c2; }
+  .card .cta { margin-top: 56px; display: inline-flex; align-self: flex-start; --c: 18px; padding: 20px 40px; background: var(--g); color: #04110d; font-weight: 700; font-size: 34px; letter-spacing: .2em; }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 3h28l9 9v33H15l-9-9z"/><path d="M24 11v19"/><path d="M19 25l5 5 5-5"/><path d="M15 38h18"/></g></symbol></defs></svg>
+<div class="full" id="frame">
+  <div class="side l"><svg><use href="#em"/></svg><div class="brand">DREAD CHAMBER</div></div>
+  <div class="side r"><div class="meta">90S ANIME SCI-FI BULLET HELL</div></div>
+</div>
+<div class="full card" id="intro"><div class="copy">
+  <div class="eye">90S ANIME SCI-FI BULLET HELL</div>
+  <div class="word"><svg><use href="#em"/></svg><h1>DREAD<br>CHAMBER</h1></div>
+  <div class="rule"></div><div class="tag">NINE FLOORS DOWN · ONE CORE · NO WAY BACK UP</div>
+</div></div>
+<div class="full card" id="outro"><div class="copy">
+  <div class="word"><svg><use href="#em"/></svg><h1>DREAD<br>CHAMBER</h1></div>
+  <div class="rule"></div><div class="tag">DUNGEON SHOOTER · ANDROID</div>
+  <div class="cta chamfer">PLAY FREE</div>
+</div></div>
+<script>
+  const m = new URLSearchParams(location.search).get('m') || 'frame';
+  document.getElementById(m).style.display = 'block';
+</script>
+</body></html>

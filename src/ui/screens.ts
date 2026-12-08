@@ -12,7 +12,7 @@ const h = (html: string) => {
 const btn = (label: string, act: string) => `<div class="btn" data-act="${act}"><span>${label}</span><i></i></div>`;
 
 const MARK = `<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h28l9 9v33H15l-9-9z"/><path d="M24 11v19"/><path d="M19 25l5 5 5-5"/><path d="M15 38h18"/></svg>`;
-const WORD = `<div class="wordmark">${MARK}<span>HOLLOWCORE</span></div>`;
+const WORD = `<div class="wordmark">${MARK}<span>DREAD CHAMBER</span></div>`;
 
 const ICONS: Record<string, string> = {
   reflex: '<path d="M4 6l6 6-6 6"/><path d="M11 6l6 6-6 6"/><path d="M20 5v14"/>',
@@ -79,7 +79,7 @@ export class Screens {
       `<div class="screen" id="pause"><div class="eyebrow">RUN HELD</div><h2 class="head">PAUSED</h2>
         <div class="menu">${btn('RESUME', 'resume')}${btn('SETTINGS', 'settings')}${btn('HOW TO PLAY', 'howto')}${btn('QUIT TO TITLE', 'quit')}</div></div>`,
     );
-    this.add('settings', `<div class="screen" id="settings"><h2 class="head">SETTINGS</h2><div class="settings"></div><div class="menu">${btn('BACK', 'back')}</div></div>`);
+    this.add('settings', `<div class="screen" id="settings"><h2 class="head">SETTINGS</h2><div class="settings"></div><div class="menu"><div class="btn adprivacy off" data-act="adprivacy"><span>AD PRIVACY</span><i></i></div>${btn('PRIVACY POLICY', 'policy')}${btn('BACK', 'back')}</div></div>`);
     const controls = this.topdown
       ? `<span>TOUCH</span><span>Left thumb: move. Right thumb: drag to aim and fire.</span>
           <span></span><span>ROLL dodges · ARC, FLARE and OD cast · tap the gun panel to reload, its numbers to swap guns</span>
@@ -121,11 +121,11 @@ export class Screens {
       'dead',
       `<div class="screen" id="dead"><div class="eyebrow red">OPERATIVE DOWN</div><h2 class="head big red">SIGNAL LOST</h2>
         <div class="stats"></div>
-        <div class="menu">${btn('RETRY THIS FLOOR', 'retry')}${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
+        <div class="menu"><div class="btn revive" data-act="revive"><span>REVIVE · WATCH A VIDEO</span><i></i></div>${btn('RETRY THIS FLOOR', 'retry')}${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
     );
     this.add(
       'won',
-      `<div class="screen" id="won"><div class="eyebrow">B9 · THE HOLLOW CORE</div><h2 class="head big">CORE SILENCED</h2>
+      `<div class="screen" id="won"><div class="eyebrow">B9 · THE DREAD CHAMBER</div><h2 class="head big">CORE SILENCED</h2>
         <div class="stats"></div>
         <div class="menu">${btn('NEW DESCENT', 'new')}${btn('TITLE', 'title')}</div></div>`,
     );
@@ -253,7 +253,7 @@ export class Screens {
     const el = this.get(this.current);
     const list: HTMLElement[] = [];
     if (this.current === 'settings') for (const r of this.rows) list.push(r.label);
-    list.push(...(Array.from(el.querySelectorAll('.btn, .card')) as HTMLElement[]));
+    list.push(...(Array.from(el.querySelectorAll('.btn, .card')) as HTMLElement[]).filter((b) => !b.classList.contains('off')));
     return list;
   }
 

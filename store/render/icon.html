@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* 512 store icon; ?fg=1 renders only the adaptive foreground on transparent, ?bg=1 only the background */
+  html, body { background: transparent; }
+  body { width: 512px; height: 512px; position: relative; }
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(260px 260px at 50% 40%, rgba(79,227,201,.55), transparent 70%),
+      radial-gradient(400px 300px at 50% 115%, rgba(134,255,190,.35), transparent 70%),
+      linear-gradient(180deg, #0f2f29, #041210); }
+  .bg::after { content: ''; position: absolute; inset: 0; opacity: .14;
+    background-image: linear-gradient(#86ffbe 1px, transparent 1px), linear-gradient(90deg, #86ffbe 1px, transparent 1px); background-size: 32px 32px;
+    mask-image: radial-gradient(circle at 50% 45%, #000, transparent 70%); }
+  .frame { position: absolute; left: 76px; top: 52px; width: 360px; height: 408px; --c: 56px; padding: 7px;
+    background: linear-gradient(160deg, #c9ffe2, #86ffbe 30%, #2fae8e); filter: drop-shadow(0 0 22px rgba(134,255,190,.6)); }
+  .frame .in { width: 100%; height: 100%; --c: 52px; overflow: hidden; position: relative;
+    background: radial-gradient(220px 220px at 50% 35%, #1d5c4f, #061614 75%); }
+  .frame img { position: absolute; left: -62px; top: -4px; width: 470px; height: 470px; image-rendering: auto; }
+  .frame .in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,18,16,.55), transparent 30%); }
+  .fg .bg { display: none; } .bgonly .frame { display: none; }
+  .round .frame, .round .bg { }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="frame chamfer"><div class="in chamfer"><img src="../src/rin_b.png"></div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('fg')) document.body.classList.add('fg');
+  if (q.get('bg')) document.body.classList.add('bgonly');
+</script>
+</body></html>

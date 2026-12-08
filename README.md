@@ -1,8 +1,17 @@
-# Hollowcore
+# Dread Chamber
 
-A bullet-hell dungeon shooter for the browser, seen from above and drawn like a 1990s anime science-fiction film. Rin goes nine floors down under a drowned city to shut off its core, with an operator on the radio. Every floor is generated fresh, across six zones: Drowned Market, Rivergate Station, the server catacombs, the hydroponic vault, Research Ward B and the core.
+An Android port of [Hollowcore](https://github.com/kevintngo/hollowcore) by Kevin Ngo (MIT), renamed and packaged as a landscape-only Android app with Capacitor.
 
-**Play:** https://kevintngo.github.io/hollowcore/
+A bullet-hell dungeon shooter, seen from above and drawn like a 1990s anime science-fiction film. Rin goes nine floors down under a drowned city to shut off its core, with an operator on the radio. Every floor is generated fresh, across six zones: Drowned Market, Rivergate Station, the server catacombs, the hydroponic vault, Research Ward B and the Dread Chamber.
+
+**Original web version:** https://kevintngo.github.io/hollowcore/
+
+## Android
+
+- `npx cap sync android` after `npm run build`, then open `android/` in Android Studio, or run `bash scripts/release.sh` for the signed AAB (needs `keys/keystore.properties` next to the repo, never committed).
+- Rewarded-video revive on the death screen (Google AdMob, UMP consent). Dev builds always use Google test ads; release ids are in `.env.production` and `scripts/release.sh`.
+- Store listing (6 languages) in `store/listing.json`; store graphics rendered by `node store/render/render.mjs` into `store/out/`; launcher icons and splash by `bash store/render/android-icons.sh`.
+- Privacy policy text: `docs/privacy-policy.md`.
 
 ## Controls
 

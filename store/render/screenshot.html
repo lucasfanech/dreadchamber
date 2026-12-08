@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1920px; height: 1080px; position: relative; }
+  .bg { position: absolute; inset: -80px; background-size: cover; background-position: center; filter: blur(38px) saturate(1.2) brightness(.42); transform: scale(1.1); }
+  .tint { position: absolute; inset: 0;
+    background:
+      radial-gradient(1200px 900px at 78% 50%, rgba(79,227,201,.18), transparent 60%),
+      linear-gradient(90deg, rgba(5,11,12,.97) 0%, rgba(5,11,12,.88) 36%, rgba(5,11,12,.35) 60%, rgba(5,11,12,.55) 100%); }
+  .grid { position: absolute; inset: 0; opacity: .08;
+    background-image: linear-gradient(var(--g) 1px, transparent 1px), linear-gradient(90deg, var(--g) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: linear-gradient(90deg, #000 0%, transparent 45%); }
+
+  .copy { position: absolute; left: 112px; top: 0; bottom: 0; width: 720px; display: flex; flex-direction: column; justify-content: center; }
+  .idx { font-family: 'Mono'; color: var(--g); font-size: 26px; letter-spacing: .32em; display: flex; align-items: center; gap: 18px; margin-bottom: 34px; }
+  .idx::after { content: ''; height: 2px; width: 120px; background: linear-gradient(90deg, var(--g), transparent); }
+  h1 { font-weight: 700; font-size: var(--hs, 92px); line-height: 1.02; letter-spacing: .035em; text-transform: uppercase; text-wrap: balance;
+       text-shadow: 0 0 40px rgba(134,255,190,.18); }
+  h1 em { font-style: normal; color: var(--g); }
+  .sub { margin-top: 34px; font-weight: 600; font-size: 38px; line-height: 1.25; color: #a9d8c6; letter-spacing: .01em; max-width: 640px; text-wrap: balance; }
+  .bar { margin-top: 44px; display: flex; gap: 10px; }
+  .bar i { display: block; width: 44px; height: 6px; background: rgba(134,255,190,.22); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+  .bar i.on { background: var(--g); box-shadow: 0 0 14px var(--g); }
+
+  .brand { position: absolute; left: 112px; bottom: 70px; display: flex; align-items: center; gap: 16px; font-weight: 700; letter-spacing: .34em; font-size: 24px; color: var(--paper); opacity: .9; }
+  .brand svg { width: 34px; height: 34px; color: var(--g); }
+
+  /* the game window */
+  .win { position: absolute; right: 96px; top: 64px; width: 952px; height: 952px; --c: 44px; padding: 3px; background: linear-gradient(160deg, var(--g), rgba(79,227,201,.35) 40%, rgba(134,255,190,.9)); filter: drop-shadow(0 0 30px rgba(134,255,190,.28)) drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+  .win .in { position: relative; width: 100%; height: 100%; --c: 42px; overflow: hidden; background: #000; }
+  .win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .win .patch { position: absolute; left: calc(78px * var(--k)); top: calc(15px * var(--k)); height: calc(23px * var(--k)); padding: 0 calc(6px * var(--k)) 0 calc(4px * var(--k));
+    background: #0b1514; color: #cfdeda; font-weight: 600; font-size: calc(14.5px * var(--k)); letter-spacing: .14em; display: flex; align-items: center; white-space: nowrap; }
+  .tick { position: absolute; width: 30px; height: 30px; border: 3px solid var(--g); }
+  .tick.a { right: 72px; top: 40px; border-left: 0; border-bottom: 0; }
+  .tick.b { right: 1072px; bottom: 40px; border-right: 0; border-top: 0; }
+  .rec { position: absolute; right: 150px; top: 100px; font-family: 'Mono'; font-size: 20px; letter-spacing: .3em; color: var(--g); background: rgba(5,11,12,.72); padding: 8px 14px; display: flex; align-items: center; gap: 10px; }
+  .rec b { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+</style></head>
+<body class="grain">
+  <div class="bg" id="bg"></div>
+  <div class="tint"></div>
+  <div class="grid"></div>
+  <div class="copy">
+    <div class="idx" id="idx"></div>
+    <h1 id="h"></h1>
+    <div class="sub" id="s"></div>
+    <div class="bar" id="bar"></div>
+  </div>
+  <div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 3h28l9 9v33H15l-9-9z"/><path d="M24 11v19"/><path d="M19 25l5 5 5-5"/><path d="M15 38h18"/></svg>DREAD CHAMBER</div>
+  <div class="tick a"></div><div class="tick b"></div>
+  <div class="win chamfer"><div class="in chamfer scan" id="in"><img id="img"></div></div>
+<script src="captions.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const lang = q.get('lang') || 'en-US', n = +(q.get('n') || 1);
+  const C = CAPTIONS[lang], [head, sub] = C.slides[n - 1];
+  const src = `../src/frames/f${n}.jpg`;
+  document.getElementById('img').src = src;
+  document.getElementById('bg').style.backgroundImage = `url(${src})`;
+  document.getElementById('idx').textContent = `${String(n).padStart(2, '0')} / ${String(C.slides.length).padStart(2, '0')}`;
+  // last word in green, the game's accent
+  const words = head.split(' ');
+  const last = words.pop();
+  document.getElementById('h').innerHTML = (words.length ? words.join(' ') + ' ' : '') + `<em>${last}</em>`;
+  if (head.length > 22) document.body.style.setProperty('--hs', '80px');
+  document.getElementById('s').textContent = sub;
+  document.getElementById('bar').innerHTML = C.slides.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('');
+  const inner = document.getElementById('in');
+  inner.style.setProperty('--k', String(946 / 1080));
+  if (PATCHES[n]) { const p = document.createElement('div'); p.className = 'patch'; p.textContent = PATCHES[n]; inner.appendChild(p); }
+</script>
+</body></html>

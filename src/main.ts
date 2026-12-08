@@ -4,6 +4,7 @@ import '@fontsource/chakra-petch/700.css';
 import '@fontsource/share-tech-mono/400.css';
 import './ui/style.css';
 import type * as THREE from 'three';
+import { adPrivacyRequired, adReady, adsAvailable, initAds, REVIVES_PER_RUN, showAdPrivacyOptions, showRewarded } from './ads';
 import { AudioEngine } from './audio/audio';
 import { Radio, RADIO_LINES } from './audio/radio';
 import { GUN_ORDER, GUNS, type AmmoKind, type GunId } from './data/defs';
@@ -58,7 +59,7 @@ let renderer: Renderer;
 try {
   renderer = new Renderer(canvas, qualityFor(settings));
 } catch (err) {
-  document.body.innerHTML = `<div style="padding:40px;font-family:monospace;color:#86ffbe">HOLLOWCORE needs WebGL2, which this browser could not start.<br><br>${String(err)}</div>`;
+  document.body.innerHTML = `<div style="padding:40px;font-family:monospace;color:#86ffbe">DREAD CHAMBER needs WebGL2, which this browser could not start.<br><br>${String(err)}</div>`;
   throw err;
 }
 const quality = renderer.quality;
@@ -321,6 +322,7 @@ screens.onAct = (act) => {
       resume();
       break;
     case 'settings':
+      screens.get('settings').querySelector('.btn.adprivacy')?.classList.toggle('off', !adPrivacyRequired());
       screens.show('settings', state === 'title' ? 'title' : 'pause');
       break;
     case 'howto':
@@ -331,6 +333,16 @@ screens.onAct = (act) => {
       break;
     case 'quit':
       toTitle();
+      break;
+    case 'adprivacy':
+      void showAdPrivacyOptions();
+      break;
+    case 'policy':
+      // Capacitor hands non-app URLs to the system browser
+      location.href = PRIVACY_URL;
+      break;
+    case 'revive':
+      void tryRevive();
       break;
     case 'retry':
       if (game && snap) {
@@ -490,6 +502,7 @@ function tick(dt: number, raw: number) {
       input.unlock();
       hud?.show(false);
       screens.stats('dead', g.stats);
+      updateReviveButton();
       screens.show('dead');
     }
   }
@@ -715,3 +728,55 @@ void boot().catch((err) => {
   console.error(err);
   screens.loading(1, String(err?.message ?? err).toUpperCase().slice(0, 80));
 });
+
+// Android app shell: the hardware back button pauses a run, backs out of menus, and leaves from the title.
+import('@capacitor/core').then(({ Capacitor }) => {
+  if (!Capacitor.isNativePlatform()) return;
+  import('@capacitor/app').then(({ App }) => {
+    App.addListener('backButton', () => {
+      if (state === 'play') pause();
+      else if (state === 'title' && screens.current === 'title') App.minimizeApp();
+      else window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape' }));
+    });
+  });
+});
+
+const PRIVACY_URL = 'https://sites.google.com/view/dread-chamber-privacy';
+
+// Rewarded-ad revive: offered on the death screen, granted only when the ad reports the reward.
+let revivesLeft = REVIVES_PER_RUN;
+let reviveRunSeed: unknown = null;
+function updateReviveButton() {
+  const b = screens.get('dead').querySelector('.btn.revive') as HTMLElement | null;
+  if (!b) return;
+  if (game && game.seed !== reviveRunSeed) {
+    reviveRunSeed = game.seed;
+    revivesLeft = REVIVES_PER_RUN;
+  }
+  const can = adsAvailable() && revivesLeft > 0 && !!game;
+  // only offered once a video is actually loaded; keep checking while the death screen is up
+  b.classList.toggle('off', !(can && adReady()));
+  b.classList.remove('wait');
+  if (can && !adReady()) setTimeout(() => state === 'over' && screens.current === 'dead' && updateReviveButton(), 1000);
+}
+async function tryRevive() {
+  const g = game;
+  if (!g || state !== 'over' || revivesLeft <= 0 || !adReady()) return;
+  const b = screens.get('dead').querySelector('.btn.revive') as HTMLElement | null;
+  b?.classList.add('wait');
+  const earned = await showRewarded(
+    () => audio.suspend(true),
+    () => audio.suspend(false),
+  );
+  if (!earned || !g.revive()) {
+    updateReviveButton();
+    return;
+  }
+  revivesLeft--;
+  for (const e of g.events) onEvent(e);
+  g.events.length = 0;
+  audio.setMusic(g.theme.music, 1.5);
+  input.lock();
+  beginPlay();
+}
+setTimeout(() => void initAds(), 1500);
