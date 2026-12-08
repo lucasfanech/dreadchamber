@@ -741,7 +741,7 @@ import('@capacitor/core').then(({ Capacitor }) => {
   });
 });
 
-const PRIVACY_URL = 'https://sites.google.com/view/dread-chamber-privacy';
+const PRIVACY_URL = 'https://dreadchamber.alpinecode.tech/privacy/';
 
 // Rewarded-ad revive: offered on the death screen, granted only when the ad reports the reward.
 let revivesLeft = REVIVES_PER_RUN;
